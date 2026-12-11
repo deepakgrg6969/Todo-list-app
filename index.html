@@ -14,24 +14,56 @@
         <!-- Input section -->
         <div class="input-area">
             <input type="text" id="taskInput" placeholder="Enter a new task...">
-            <button id="addBtn"> + Add </i></button>
+            <button id="addBtn"> + Add </button>
         </div>
 
         <!-- Filter buttons -->
         <div class="filters">
-            <button data-filter="All">All</button>
-            <button data-filter="Active">Active</button>
-            <button data-filter="Completed">Completed</button>
+            <button class="filter-btn" data-filter="a">All</button>
+            <button class="filter-btn" data-filter="a">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
         </div>
 
         <!-- Task list -->
          <ul id="taskList">
-            <li>task 1</li>
-            <li>task 2</li>
-            <li>task 3</li>
+            <!-- <li class="task-item">
+                <div class="task-info">
+                    <input type="checkbox" class="complete-checkbox">
+                    <span>Learn HTML</span>
+                </div>
+                <div class="task-actions">
+                    <button class="edit-btn" aria-label="Edit task"><i class="fa-regular fa-pen-to-square fa-xl"></i></button>
+                    <button class="delete-btn" aria-label="Delete task"><i class="fa-solid fa-xmark fa-xl"></i></button>
+                </div>
+            </li>
+            <li class="task-item">
+                <div class="task-info">
+                    <input type="checkbox" class="complete-checkbox">
+                    <span>Learn CSS</span>
+                </div>
+                <div class="task-actions">
+                    <button class="edit-btn" aria-label="Edit task"><i class="fa-regular fa-pen-to-square fa-xl"></i></button>
+                    <button class="delete-btn" aria-label="Delete task"><i class="fa-solid fa-xmark fa-xl"></i></button>
+                </div>
+            </li>
+            <li class="task-item">
+                <div class="task-info">
+                    <input type="checkbox" class="complete-checkbox">
+                    <span>Learn JavaScript</span>
+                </div>
+                <div class="task-actions">
+                    <button class="edit-btn" aria-label="Edit task"><i class="fa-regular fa-pen-to-square fa-xl"></i></button>
+                    <button class="delete-btn" aria-label="Delete task"><i class="fa-solid fa-xmark fa-xl"></i></button>
+                </div>
+            </li> -->
             
          </ul>
+
+         <div class="good-luck">
+            <p>Good Luck!</p>
+         </div>
     </div>
+
 
         <script src="script.js"></script>
 
