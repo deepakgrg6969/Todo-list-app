@@ -86,3 +86,71 @@ taskList.addEventListener("change", (e) => {
         taskItem.classList.toggle("completed");
     }
 });
+
+
+//Filter Section
+const allBtn = document.getElementById("allBtn");
+const activeBtn = document.getElementById("activeBtn");
+const completedBtn = document.getElementById("completedBtn");
+
+//Function to filter tasks (All, Active, or Completed)
+function filterTasks(filter) {
+    const tasks = document.querySelectorAll(".task-item");
+
+    //Check each task one by one
+    tasks.forEach((task) => {
+
+        //check if the task is completed
+        const isCompleted = task.classList.contains("completed");
+
+        //If the filter is "all", then shows every task
+        if (filter === "all") {
+            task.style.display = "flex";
+        }
+
+        //If the filter is "active", then shows only unfinished tasks
+        else if (filter === "active") {
+            task.style.display = isCompleted ? "none" : "flex";
+        }
+
+        //If the filter is "completed" then shows only the finished tasks
+        else if (filter === "completed") {
+            task.style.display = isCompleted ? "flex" : "none";
+        }
+    });
+
+};
+
+//When the All button is clicked, then shows all tasks
+allBtn.addEventListener("click", () => {
+    filterTasks("all");
+});
+
+//When the Active button is clicked, then shows unfinished
+activeBtn.addEventListener("click", () => {
+    filterTasks("active");
+});
+
+//When the Completed button is clicked, then shows finished tasks
+completedBtn.addEventListener("click", () => {
+    filterTasks("completed");
+});
+
+//Get all filter buttons from the HTML
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+//Add a click event to each filter button
+filterButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        //Remove the "active" class from all filter buttons
+        filterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+
+        //Add the "active" class to the clicked button
+        button.classList.add("active");
+    });
+
+});

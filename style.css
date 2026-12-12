@@ -106,6 +106,10 @@ button {
     background: #890787;
 }
 
+.filter-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}
 
 /* TaskList section */
 .task-item {
@@ -153,7 +157,7 @@ button {
 }
 
 
-.good-luck {
+.message {
     text-align: center;
     margin-top: 50px;
     color: white;
@@ -170,3 +174,5 @@ button {
     /* opacity: 0.6; */
     color: #f27b7b;
 }
+
+
