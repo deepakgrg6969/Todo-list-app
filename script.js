@@ -1,34 +1,29 @@
-//this is for connecting the HTML elements with JavaScript
+//Get references to the HTML elements
 const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
 
-// Adding a click event
+// Add a new task when the button is clicked
 addBtn.addEventListener("click", () => {
 
-    //This line is responsible for getting the text entered by the user
-    const taskText = taskInput.value.trim();    //.value gets the text entered inside the input field and .trim() removes the unnecessary spaces from the beginning and end of the text
+    //Get the user's input and remove extra spaces
+    const taskText = taskInput.value.trim();
 
-
-    //this line is for checking the task is empty or not
+    //Stop if the input is empty
     if (taskText === "") {
-        alert("Please enter a task");  //if the inputbox in empty then the sentence inside the alert appears on the screen
+        alert("Please enter a task");
         return;
     }
 
-    // Creating innerHTML in javaScript
+    // Create a new list item for the task
     const li = document.createElement("li");
     li.className = "task-item";
 
-    //this treats the user's input as plain text instead of HTML
-    const span = document.createElement("span");
-    span.textContent = taskText;
-
-    // creating the task text section through javascript
+    // Add the task content and action buttons
     li.innerHTML = `
         <div class="task-info">               
             <input type="checkbox" class="complete-checkbox">
-            <span>${taskText}</span>
+            <span></span>
         </div>
         <div class="task-actions">
             <button class="edit-btn" aria-label="Edit task"><i class="fa-regular fa-pen-to-square fa-xl"></i></button>
@@ -36,10 +31,58 @@ addBtn.addEventListener("click", () => {
         </div>
     `;
 
-    //this adds the newly created task appear on the webpage
+    //Add the task to the span element
+    li.querySelector("span").textContent = taskText;
+
+    //Add the task to the list
     taskList.appendChild(li);
 
-    //After successfully adding the task, this line clears the input field
+    /// Clear the input and keep the cursor ready for the next task
     taskInput.value = "";
+    taskInput.focus();
+
 });
 
+//Handle Edit and Delete button clicks
+taskList.addEventListener("click", (e) => {
+
+    //Delete task
+    if (e.target.closest(".delete-btn")) {
+        e.target.closest(".task-item").remove();
+    }
+
+    //Edit task
+    else if (e.target.closest(".edit-btn")) {
+
+        const taskItem = e.target.closest(".task-item");
+        const taskText = taskItem.querySelector("span").textContent;
+
+        //Put the task text back into the input field
+        taskInput.value = taskText;
+
+        //Focus the input box
+        taskInput.focus();
+
+        //remove the old task
+        taskItem.remove();
+    }
+});
+
+//Allow enter key to add the task
+taskInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        addBtn.click();
+    }
+});
+
+// Handle checkbox changes
+taskList.addEventListener("change", (e) => {
+
+    if (e.target.classList.contains("complete-checkbox")) {
+
+        const taskItem = e.target.closest(".task-item");
+
+        // Add or remove the completed class
+        taskItem.classList.toggle("completed");
+    }
+});

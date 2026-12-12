@@ -107,7 +107,7 @@ button {
 }
 
 
-/* Task List section */
+/* TaskList section */
 .task-item {
     display: flex;
     justify-content: space-between;
@@ -164,4 +164,9 @@ button {
     cursor: pointer;
     accent-color: #22c55e;
     border-radius:50% ;
+}
+.completed span {
+    text-decoration: line-through;
+    /* opacity: 0.6; */
+    color: #f27b7b;
 }
