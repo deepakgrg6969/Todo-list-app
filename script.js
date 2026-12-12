@@ -3,6 +3,20 @@ const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
 
+//Save tasks to browser storage
+function saveTasks() {
+    localStorage.setItem("tasks", taskList.innerHTML);
+}
+
+//Load tasks from the browser storage
+function loadTasks() {
+    const savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+        taskList.innerHTML = savedTasks;
+    }
+}
+
 // Add a new task when the button is clicked
 addBtn.addEventListener("click", () => {
 
@@ -37,6 +51,8 @@ addBtn.addEventListener("click", () => {
     //Add the task to the list
     taskList.appendChild(li);
 
+    saveTasks();
+
     /// Clear the input and keep the cursor ready for the next task
     taskInput.value = "";
     taskInput.focus();
@@ -49,6 +65,8 @@ taskList.addEventListener("click", (e) => {
     //Delete task
     if (e.target.closest(".delete-btn")) {
         e.target.closest(".task-item").remove();
+
+        saveTasks();
     }
 
     //Edit task
@@ -65,6 +83,8 @@ taskList.addEventListener("click", (e) => {
 
         //remove the old task
         taskItem.remove();
+
+        saveTasks();
     }
 });
 
@@ -84,6 +104,8 @@ taskList.addEventListener("change", (e) => {
 
         // Add or remove the completed class
         taskItem.classList.toggle("completed");
+
+        saveTasks();
     }
 });
 
@@ -154,3 +176,5 @@ filterButtons.forEach((button) => {
     });
 
 });
+
+loadTasks();
