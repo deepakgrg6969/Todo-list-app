@@ -1,6 +1,6 @@
 # Todo-list-app
 
-A simple and responsive Todo List application developed using HTML, CSS, and JavaScript as part of the Junior Developer Exercise.
+A simple and responsive Todo List application developed using HTML, CSS, and JavaScript. 
 
 ---
 
