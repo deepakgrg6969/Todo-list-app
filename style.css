@@ -8,14 +8,14 @@
 body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
     min-height: 100vh;
     background: linear-gradient(90deg, #34178a, #8a177e);
 }
 
 .container {
-    width: 90%;
+    width:90%;
     max-width: 800px;
     margin: 50px auto;
     background: rgba(0, 0, 0, 0.4);
@@ -70,36 +70,18 @@ input:focus-visible {
     outline-offset: 1px;
 }
 
-@media (max-width:480px) {
-    .container {
-        margin: 2px 5px;
-    }
-
-    .input-area {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    #taskInput {
-        width: 100%;
-        min-width: 0;
-    }
-
-    #addBtn {
-        min-width: 150px;
-    }
-}
 
 .filters {
     display: flex;
     justify-content: center;
+    /* flex-wrap: wrap; */
     padding: 20px;
     align-items: center;
     gap: 5px;
 }
 
 .filter-btn {
+    min-width: 85px;
     background: #a0079e;
     color: white;
     border: none;
@@ -116,6 +98,31 @@ input:focus-visible {
     background-color: #4CAF50;
     color: white;
 }
+
+@media (max-width:480px) {
+    .container {
+        width: 95%;
+        margin:20px auto;
+        padding: 20px 15px;
+    }
+
+    .input-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #taskInput {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #addBtn {
+        min-width: 150px;
+    }
+
+}
+
 
 /* TaskList section */
 .task-item {
