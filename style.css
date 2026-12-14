@@ -70,8 +70,12 @@ input:focus-visible {
     outline-offset: 1px;
 }
 
-
 .filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.filters-item {
     display: flex;
     justify-content: center;
     /* flex-wrap: wrap; */
@@ -99,6 +103,18 @@ input:focus-visible {
     color: white;
 }
 
+.clear-all {
+    margin-left: auto;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.clear-all:hover {
+    color: #ef9d9d;
+}
+
 @media (max-width:480px) {
     .container {
         width: 95%;
@@ -119,6 +135,16 @@ input:focus-visible {
 
     #addBtn {
         min-width: 150px;
+    }
+
+    .filters {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .clear-all {
+        padding: 0 0 10px 0;
     }
 
 }

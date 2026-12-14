@@ -2,6 +2,7 @@
 const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 const taskList = document.getElementById("taskList");
+const clearAllBtn = document.getElementById("clearAllBtn");
 
 //Save tasks to browser storage
 function saveTasks() {
@@ -17,6 +18,15 @@ function loadTasks() {
     }
 }
 
+//Show or hide the clear All button
+function toggleClearAll() {
+    if (taskList.children.length > 0) {
+        clearAllBtn.style.display = "inline";
+    }  else {
+        clearAllBtn.style.display = "none";
+    }
+}
+
 // Add a new task when the button is clicked
 addBtn.addEventListener("click", () => {
 
@@ -28,6 +38,7 @@ addBtn.addEventListener("click", () => {
         alert("Please enter a task");
         return;
     }
+
 
     // Create a new list item for the task
     const li = document.createElement("li");
@@ -52,6 +63,7 @@ addBtn.addEventListener("click", () => {
     taskList.appendChild(li);
 
     saveTasks();
+    toggleClearAll();
 
     /// Clear the input and keep the cursor ready for the next task
     taskInput.value = "";
@@ -67,6 +79,7 @@ taskList.addEventListener("click", (e) => {
         e.target.closest(".task-item").remove();
 
         saveTasks();
+        toggleClearAll();
     }
 
     //Edit task
@@ -85,6 +98,7 @@ taskList.addEventListener("click", (e) => {
         taskItem.remove();
 
         saveTasks();
+        toggleClearAll();
     }
 });
 
@@ -177,4 +191,16 @@ filterButtons.forEach((button) => {
 
 });
 
+
+   // Clear all the task at once
+    clearAllBtn.addEventListener("click", () => {
+            taskList.innerHTML = "";
+
+            saveTasks();
+            toggleClearAll();
+    });
+
+
+
 loadTasks();
+toggleClearAll();
